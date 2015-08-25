@@ -1,8 +1,8 @@
-**Basic Definitions**
-* [[Points, Lines, Polygons]]
-* [[Trees, Graphs]]
-* [[Topological Relationships]]
-* [[Minimum Bounding Rectangle]]
+**RDBMS Concepts**
+* [[Table]]
+* [[Field]]
+* [[Record, Row, or Tuple]]
+* [[Column]]
 
 **Trees**
 * [[R-Tree]]
