@@ -9,7 +9,7 @@
 * [[Intro]]
 * [[1NF]]
 * [[2NF]]
-
+* [[3NF]]
 **Storage**
 * [[B-Tree]]
 
