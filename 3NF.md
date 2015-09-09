@@ -14,7 +14,7 @@ Imagine that we have a table of widget orders that contains the following attrib
 Remember, our first requirement is that the table must satisfy the requirements of _1NF_ and _2NF_. 
 
 - Are there any duplicative columns? **No**. 
-- Do we have a primary **key**? Yes, the order number. Therefore, we satisfy the requirements of _1NF_.
+- Do we have a primary key? **Yes**, the order number. Therefore, we satisfy the requirements of _1NF_.
 
 - Are there any subsets of data that apply to multiple rows? No, so we also satisfy the requirements of _2NF_.
 
