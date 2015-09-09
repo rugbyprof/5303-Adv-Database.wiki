@@ -8,6 +8,7 @@
 **Normalization**
 * [[Intro]]
 * [[1NF]]
+* [[2NF]]
 
 **Storage**
 * [[B-Tree]]
