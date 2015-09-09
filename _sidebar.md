@@ -6,6 +6,7 @@
 * [[Primary Key]]
 
 **Normalization**
+* [[Functional Dependancy (FD)]]
 * [[Intro]]
 * [[1NF]]
 * [[2NF]]
