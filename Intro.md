@@ -1,27 +1,60 @@
 ## Functional Dependency
-Source: http://www.tutorialspoint.com/dbms/
 
+Functional Dependency is the starting point for the process of normalization. Functional dependency exists when a relationship between two attributes allows you to uniquely determine the corresponding attribute’s value. If _**X**_ is known, and as a result you are able to uniquely identify _**Y**_, there is functional dependency. Combined with keys, normal forms are defined for relations.
 
-Functional dependency (FD) is a set of constraints between two attributes in a relation. Functional dependency says that if two tuples have same values for attributes A1, A2,..., An, then those two tuples must have to have same values for attributes B1, B2, ..., Bn.
+_**Examples**_
 
-Functional dependency is represented by an arrow sign (→) that is, X→Y, where X functionally determines Y. The left-hand side attributes determine the values of attributes on the right-hand side.
+M Number determines Student Name:
+
+`MNum → StuName`
+
+Department Number and Job Rank determine Security Clearance:
+
+`(DeptNum, JRank) → SecClear`
+
+Social Security Number determines Employee Name and Salary:
+
+`SSN → (EmpName, Salary)`
+
+Additionally, the above can be read as:
+
+`SSN → EmpName and SSN Salary`
+
+Functional dependency (_**FD**_) is a set of constraints between two attributes in a relation. Functional dependency says that if two tuples have same values for attributes _**A1, A2,..., An**_, then those two tuples must have to have same values for attributes <br>_**B1, B2 , ... , Bn**_.
+
+Functional dependency is represented by an arrow sign (_**→**_) that is, _**X→Y**_, where _**X**_ functionally determines _**Y**_. The left-hand side attributes determine the values of attributes on the right-hand side.
 
 ## Armstrong's Axioms
 
-If F is a set of functional dependencies then the closure of F, denoted as F<sup>+</sup>, is the set of all functional dependencies logically implied by F. Armstrong's Axioms are a set of rules, that when applied repeatedly, generates a closure of functional dependencies.
+William W. Armstrong established a set of rules which can be used to infer the functional dependencies in a relational database.
 
-*   **Reflexive rule** − If alpha is a set of attributes and beta is_subset_of alpha, then alpha holds beta.
+If **_F_** is a set of functional dependencies then the closure of _**F**_, denoted as _**F<sup>+</sup>**_, is the set of all functional dependencies logically implied by _**F**_. Armstrong's Axioms are a set of rules, that when applied repeatedly, generates a closure of functional dependencies.
 
-*   **Augmentation rule** − If a → b holds and y is attribute set, then ay → by also holds. That is adding attributes in dependencies, does not change the basic dependencies.
+*   **Reflexive rule** 
+− If alpha is a set of attributes and beta is_subset_of alpha, then alpha holds beta 
+- (or)
+- If A is a set of attributes, and B is a set of attributes that are completely contained in A, then A implies B.
 
-*   **Transitivity rule** − Same as transitive rule in algebra, if a → b holds and b → c holds, then a → c also holds. a → b is called as a functionally that determines b.
+*   **Augmentation rule** 
+− If a → b holds and y is attribute set, then ay → by also holds. That is adding attributes in dependencies, does not change the basic dependencies.
+- (or)
+- If A implies B, and C is a set of attributes, then if A implies B, then AC implies BC.
 
-## Trivial Functional Dependency
+*   **Transitivity rule** 
+− Same as transitive rule in algebra, if a → b holds and b → c holds, then a → c also holds. a → b is called as a functionally that determines b.
+- (or)
+- If A implies B and B implies C, then A implies C.
+
+These can be simplified if we also use:
+
+- _**Union rule**_ :If A implies B and A implies C, the A implies BC.
+- _**Decomposition rule**_ :If A implies BC then A implies B and A implies C.
+- _**Pseudotransitivity rule**_ :If A implies B and CB implies D, then AC implies D.
+
+### Trivial Functional Dependency
 
 *   **Trivial** − If a functional dependency (FD) X → Y holds, where Y is a subset of X, then it is called a trivial FD. Trivial FDs always hold.
-
 *   **Non-trivial** − If an FD X → Y holds, where Y is not a subset of X, then it is called a non-trivial FD.
-
 *   **Completely non-trivial** − If an FD X → Y holds, where x intersect Y = Φ, it is said to be a completely non-trivial FD.
 
 ## Normalization
@@ -29,72 +62,19 @@ If F is a set of functional dependencies then the closure of F, denoted as F<sup
 If a database design is not perfect, it may contain anomalies, which are like a bad dream for any database administrator. Managing a database with anomalies is next to impossible.
 
 *   **Update anomalies** − If data items are scattered and are not linked to each other properly, then it could lead to strange situations. For example, when we try to update one data item having its copies scattered over several places, a few instances get updated properly while a few others are left with old values. Such instances leave the database in an inconsistent state.
-
 *   **Deletion anomalies** − We tried to delete a record, but parts of it was left undeleted because of unawareness, the data is also saved somewhere else.
-
 *   **Insert anomalies** − We tried to insert data in a record that does not exist at all.
 
 Normalization is a method to remove all these anomalies and bring the database to a consistent state.
 
-## First Normal Form
-
+### First Normal Form 
 First Normal Form is defined in the definition of relations (tables) itself. This rule defines that all the attributes in a relation must have atomic domains. The values in an atomic domain are indivisible units.
 
-![unorganized relation](http://www.tutorialspoint.com/dbms/images/unorganized_relation.png)
+### Second Normal Form
 
-We re-arrange the relation (table) as below, to convert it to First Normal Form.
-
-![Relation in 1NF](http://www.tutorialspoint.com/dbms/images/1nf.png)
-
-Each attribute must contain only a single value from its pre-defined domain.
-
-## Second Normal Form
-
-Before we learn about the second normal form, we need to understand the following −
+Asssumed to be in 1NF and 
 
 *   **Prime attribute** − An attribute, which is a part of the prime-key, is known as a prime attribute.
-
 *   **Non-prime attribute** − An attribute, which is not a part of the prime-key, is said to be a non-prime attribute.
 
 If we follow second normal form, then every non-prime attribute should be fully functionally dependent on prime key attribute. That is, if X → A holds, then there should not be any proper subset Y of X, for which Y → A also holds true.
-
-![Relation not in 2NF](http://www.tutorialspoint.com/dbms/images/not_2nf.png)
-
-We see here in Student_Project relation that the prime key attributes are Stu_ID and Proj_ID. According to the rule, non-key attributes, i.e. Stu_Name and Proj_Name must be dependent upon both and not on any of the prime key attribute individually. But we find that Stu_Name can be identified by Stu_ID and Proj_Name can be identified by Proj_ID independently. This is called **partial dependency**, which is not allowed in Second Normal Form.
-
-![Relation  in 2NF](http://www.tutorialspoint.com/dbms/images/2nf.png)
-
-We broke the relation in two as depicted in the above picture. So there exists no partial dependency.
-
-## Third Normal Form
-
-For a relation to be in Third Normal Form, it must be in Second Normal form and the following must satisfy −
-
-*   No non-prime attribute is transitively dependent on prime key attribute.
-*   For any non-trivial functional dependency, X → A, then either −
-
-    *   A is prime attribute.
-
-![Relation not in 3NF](http://www.tutorialspoint.com/dbms/images/not_3nf.png)
-
-We find that in the above Student_detail relation, Stu_ID is the key and only prime key attribute. We find that City can be identified by Stu_ID as well as Zip itself. Neither Zip is a superkey nor is City a prime attribute. Additionally, Stu_ID → Zip → City, so there exists **transitive dependency**.
-
-To bring this relation into third normal form, we break the relation into two relations as follows −
-
-![Relation in 3NF](http://www.tutorialspoint.com/dbms/images/3nf.png)
-
-## Boyce-Codd Normal Form
-
-Boyce-Codd Normal Form (BCNF) is an extension of Third Normal Form on strict terms. BCNF states that −
-
-*   For any non-trivial functional dependency, X → A, X must be a super-key.
-
-In the above image, Stu_ID is the super-key in the relation Student_Detail and Zip is the super-key in the relation ZipCodes. So,
-
-Stu_ID → Stu_Name, Zip
-
-and
-
-Zip → City
-
-Which confirms that both the relations are in BCNF.
