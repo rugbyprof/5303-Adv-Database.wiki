@@ -1,4 +1,4 @@
-**Database Normalization: 2NF**
+## Database Normalization: 2NF
 
 Recall the general requirements of 2NF:
 
