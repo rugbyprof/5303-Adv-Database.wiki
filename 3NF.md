@@ -1,4 +1,4 @@
-## 3NF
+**Database Normalization: 3NF**
 
 There are two basic requirements for a database to be in third normal form:
 
