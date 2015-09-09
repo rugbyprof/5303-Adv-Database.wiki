@@ -15,8 +15,9 @@ Remember, our first requirement is that the table must satisfy the requirements 
 
 - Are there any duplicative columns? **No**. 
 - Do we have a primary key? **Yes**, the order number. Therefore, we satisfy the requirements of _1NF_.
+- Are there any subsets of data that apply to multiple rows? **No**.
 
-- Are there any subsets of data that apply to multiple rows? No, so we also satisfy the requirements of _2NF_.
+So we also satisfy the requirements of _2NF_.
 
 Now, are all of the columns fully dependent upon the primary key? 
 
