@@ -3,6 +3,7 @@
 * [[Field]]
 * [[Record, Row, or Tuple]]
 * [[Column]]
+* [[Primary Key]]
 
 **Normalization**
 * [[Intro]]
