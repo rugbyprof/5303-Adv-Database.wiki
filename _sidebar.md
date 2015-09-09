@@ -8,7 +8,7 @@
 **Normalization**
 * [[Functional Dependancy (FD)]]
 * [[Armstrongs Axioms]]
-* [[Intro]]
+* [[Normalization Overview]]
 * [[1NF]]
 * [[2NF]]
 * [[3NF]]
