@@ -34,6 +34,7 @@ Now that we've removed the duplicative data from the Customers table, we've sati
 **Customers**
 
 | CustNum   | FirstName   | LastName   | Address   | ZIP   |
-|:----------|:------------|:-----------|:----------:------:|
+|:----------|:------------|:-----------|:----------|:-----:|
 |           |             |            |           |       |
+
 We've now minimized the amount of redundant information stored within the database and our structure is in second normal form!
