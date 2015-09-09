@@ -5,6 +5,7 @@
 * [[Column]]
 
 **Normalization**
+* [[Intro]]
 * [[1NF]]
 
 **Storage**
