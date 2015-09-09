@@ -4,20 +4,11 @@
 * [[Record, Row, or Tuple]]
 * [[Column]]
 
-**Trees**
-* [[R-Tree]]
+**Normalization**
+* [[1NF]]
+
+**Storage**
 * [[B-Tree]]
-* [[R*-Tree]]
-* [[Quad-Tree]]
-* [[Oct-Tree]]
-* [[Bsp-Tree]]
-* [[KD-Tree]]
 
-**Clustering**
-* [[Dbscan]]
-* [[K-Means]]
 
-**Algorithms**
-* [[Douglass Peucker]]
-* [[Shortest Path]]
-* [[Nearest Neighbor]]
+
