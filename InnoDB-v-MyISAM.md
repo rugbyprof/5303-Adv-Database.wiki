@@ -3,7 +3,7 @@
 ### MYISAM:
 
 - MYISAM supports Table-level Locking
-- MyISAM designed more performing transactions quickly and less about row locking/commits/roll-backs/key constraints.
+- MyISAM designed more performing transactions quickly and less about row locking/commits/roll-backs/ enforcing foreign key constraints.
 - MyISAM does not support foreign keys hence we call MySQL with MYISAM a DBMS (minus the relational)
 - MyISAM stores its tables, data and indexes in diskspace using separate three different files. (tablename.FRM, tablename.MYD, tablename.MYI)
 - MYISAM doesn't support transactions. You cannot commit and rollback with MYISAM. Once you issue a command it’s done.
