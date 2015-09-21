@@ -4,6 +4,7 @@
 * [[Record, Row, or Tuple]]
 * [[Column]]
 * [[Primary Key]]
+* [[Triggers]]
 
 **Normalization**
 * [[Functional Dependancy (FD)]]
