@@ -39,9 +39,9 @@ And a selection from the "Employees" table:
 
 |EmployeeID	|LastName	|FirstName	|BirthDate	|Photo	|Notes|
 |:-------------:|:-------------:|:-------------:|:-------------:|:-----:|:---:|
-|1	|Davolio |Nancy	|12/8/1968	|EmpID1.pic|	Education includes a BA in psychology.....|
-|2	|Fuller	|Andrew	|2/19/1952	|EmpID2.pic|	Andrew received his BTS commercial and....|
-|3	|Leverling |Janet	|8/30/1963	|EmpID3.pic|	Janet has a BS degree in chemistry....|
+|1	|Davolio |Nancy	|12/8/1968	|EmpID1.pic|Education psychology.....|
+|2	|Fuller	|Andrew	|2/19/1952	|EmpID2.pic|Andrew commercial and....|
+|3	|Leverling |Janet	|8/30/1963	|EmpID3.pic|Janet in chemistry....|
 
 #### SQL RIGHT JOIN Example
 The following SQL statement will return all employees, and any orders they have placed:
