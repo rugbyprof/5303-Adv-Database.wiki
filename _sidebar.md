@@ -5,6 +5,7 @@
 * [[Column]]
 * [[Primary Key]]
 * [[Triggers]]
+* [[Stored Procedures]]
 
 **Normalization**
 * [[Functional Dependancy (FD)]]
