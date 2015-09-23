@@ -43,9 +43,9 @@ If you join multiple tables that have the same column name, you have to use tabl
 To save time typing the table qualifiers, you can use table aliases in the query. For example, you can give the _verylongtablename_ table an alias `T` and refer to its columns using `T.column` instead of  _verylongtablename.column_.
 
 ### Examples of using MySQL INNER JOIN clause
-Let’s take a look at two tables: _products_ and _productlines_ tables in the sample database.
+Let’s take a look at two tables: _products_ and _productlines_ tables in the [sample database](https://github.com/rugbyprof/5303-Adv-Database/wiki/Sample-Databse).
 
-
+![](http://f.cl.ly/items/1h02383X342Z2D340E06/mysql-inner-join-product-with-product-lines.png)
 
 mysql inner join product with product lines
 
