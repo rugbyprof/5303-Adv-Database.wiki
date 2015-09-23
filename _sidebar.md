@@ -1,6 +1,6 @@
 **RDBMS Concepts**
 
-*[[Sample Databse]]
+* [[Sample Databse]]
 
 * [[Table]]
 * [[Field]]
