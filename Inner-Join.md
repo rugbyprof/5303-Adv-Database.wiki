@@ -34,7 +34,7 @@ The logic is applied if we join more than 2 tables.
 The following Venn diagram illustrates how the MySQL INNER JOIN clause works.
 
 ![](http://f.cl.ly/items/2n2z310r3o353E162q1L/mysql-inner-join-Venn-Diagram.png)
-MySQL INNER JOIN Venn Diagram
+
 
 ### Avoid ambiguous column error in MySQL INNER JOIN
 
