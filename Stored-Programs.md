@@ -51,7 +51,7 @@ CREATE FUNCTION func_name ([parameters])
 
 * ** Stored routines** (referring to both stored procedures and stored functions) are **associated with a particular database**, just like tables or views. When you drop a database, any stored routines in the database are also dropped.
 
-* **Stored procedures and functions do not share the same namespace.** It is possible to have a procedure and a function with the same name in a database.
+* __Stored procedures and functions do not share the same namespace.__ It is possible to have a procedure and a function with the same name in a database.
 
 * In Stored procedures dynamic SQL can be used but not in functions or triggers.
 >SQL prepared statements (`PREPARE`, `EXECUTE`, `DEALLOCATE PREPARE`) can be used in stored procedures, but not stored functions or triggers. Thus, stored functions and triggers cannot use Dynamic SQL (where you construct statements as strings and then execute them). (Dynamic SQL in MySQL stored routines)
