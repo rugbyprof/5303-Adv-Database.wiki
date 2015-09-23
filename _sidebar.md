@@ -10,7 +10,9 @@
 * [[Triggers]]
 * [[Stored Procedures]]
 * [[Joins]]
-    * [[ Inner Join]]
+    * [[Inner Join]]
+    * [[Left Join]]    
+    * [[Right Join]]
 
 **Normalization**
 * [[Functional Dependancy (FD)]]
