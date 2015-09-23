@@ -1,16 +1,17 @@
-Other joins:
-INNER JOIN
-LEFT JOIN
-RIGHT JOIN 
+Some other joins:
+`INNER JOIN`
+`LEFT JOIN`
+`RIGHT JOIN` 
 
-However, there is a special case that you can join a table to itself, which is known as SELF JOIN.
+However, there is a special case that you can join a table to itself, which is known as `SELF JOIN`.
 
 You use self join when you want to combine records with other records in the same table. To perform the self join operation, you must use a table alias to help MySQL distinguish the left table from the right table of the same table.
 
-MySQL Self Join Examples
-Let’s take a look at the employees table in the sample database.
+### MySQL Self Join Examples
 
-In the employees table, we store not only employees data but also organization structure data. The reportsto column is used to determine the manager ID of an employee.
+Let’s take a look at the _employees_ table in the (sample database)[https://github.com/rugbyprof/5303-Adv-Database/wiki/Sample-Database/].
+
+In the _employees_ table, we store not only employees data but also organization structure data. The _reportsto_ column is used to determine the manager ID of an employee.
 
 ![](https://s3.amazonaws.com/f.cl.ly/items/3T3P1G0P1F0a3m3W1U1u/mysql-self-join-employees-table.png)
 
@@ -27,7 +28,7 @@ mysql self join example
 
 ![](https://s3.amazonaws.com/f.cl.ly/items/2m0p2h1L0q3I3g3X1E3M/mysql-self-join-example.png)
 
-In the above example, we only see employees who have manager. However, we don’t see the top manager because his name is filtered out due to the INNER JOIN clause. The top manager is the employee who does not have manager or his manager no. is NULL.
+In the above example, we only see _employees_ who have a manager. However, we don’t see the top manager because his name is filtered out due to the `INNER JOIN` clause. The top manager is the employee who does not have manager or his manager no. is NULL.
 
 Let’s change the INNER JOIN clause to the LEFT JOIN clause in the query above to include the top manager. We also need to use the IFNULL function to display the top manager if the manger’s name is NULL.
 
