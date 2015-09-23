@@ -52,3 +52,65 @@ A trigger must be associated with a specific table. Without a table trigger woul
 The SQL statements are placed between `BEGIN` and `END` block.
 
 The `OLD` and `NEW` keywords are very handy. The `OLD` keyword refers to the existing record before you change the data and the `NEW` keyword refers to the new row after you change the data.
+
+MySQL trigger example
+Let’s start creating a trigger in MySQL to audit the changes of the employees table.
+
+First, we have employees table in our MySQL sample database as follows:
+
+![](https://s3.amazonaws.com/f.cl.ly/items/071a461v0l2y3c0n301j/employees-table.png)
+
+Second, we create a new table named employees_audit to keep the changes of the employee records. The following script creates the employee_audit table.
+
+```
+ CREATE TABLE employees_audit ( 
+    id int(11) NOT NULL AUTO_INCREMENT, 
+    employeeNumber int(11) NOT NULL, 
+    lastname varchar(50) NOT NULL, 
+    changedon datetime DEFAULT NULL, 
+    action varchar(50) DEFAULT NULL, 
+    PRIMARY KEY (id) 
+ )
+```
+
+Third, we create a BEFORE UPDATE trigger to be invoked before a change is made to the employees table.
+
+```sql
+DELIMITER $$
+CREATE TRIGGER before_employee_update 
+    BEFORE UPDATE ON employees
+    FOR EACH ROW BEGIN
+ 
+    INSERT INTO employees_audit
+    SET action = 'update',
+     employeeNumber = OLD.employeeNumber,
+        lastname = OLD.lastname,
+        changedon = NOW(); 
+END$$
+DELIMITER ;
+```
+
+If you take a look at phpmyadmin, you will see the trigger after you click the "trigger" tab:
+
+![](https://s3.amazonaws.com/f.cl.ly/items/3k2726010P3L3P2g3S2T/triggers.png)
+
+Now it’s time to update an employee record to test if the trigger is really invoked.
+
+1
+2
+3
+UPDATE employees
+SET lastName = 'Phan'
+WHERE employeeNumber = 1056
+To check if the trigger was invoked by the UPDATE statement, we can query the employees_audit table by using the following query:
+
+```sql
+SELECT * 
+FROM employees_audit
+```
+The following is the output of the query:
+
+MySQL Trigger Audit Table
+
+As you see, our trigger was really invoked so that we have a new record in the employees_audit table.
+
