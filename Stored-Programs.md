@@ -14,40 +14,46 @@
 
 The most general difference between procedures and functions is that they are invoked differently and for different purposes:
 
-A procedure does not return a value. Instead, it is invoked with a CALL statement to perform an operation such as modifying a table or processing retrieved records.
-A function is invoked within an expression and returns a single value directly to the caller to be used in the expression.
-You cannot invoke a function with a CALL statement, nor can you invoke a procedure in an expression.
-Syntax for routine creation differs somewhat for procedures and functions:
+1. A procedure does not return a value. Instead, it is invoked with a CALL statement to perform an operation such as modifying a table or processing retrieved records.
+1. A function is invoked within an expression and returns a single value directly to the caller to be used in the expression.
+1. You cannot invoke a function with a CALL statement, nor can you invoke a procedure in an expression.
 
-Procedure parameters can be defined as input-only, output-only, or both. This means that a procedure can pass values back to the caller by using output parameters. These values can be accessed in statements that follow the CALL statement. Functions have only input parameters. As a result, although both procedures and functions can have parameters, procedure parameter declaration differs from that for functions.
-Functions return value, so there must be a RETURNS clause in a function definition to indicate the data type of the return value. Also, there must be at least one RETURN statement within the function body to return a value to the caller. RETURNS and RETURN do not appear in procedure definitions.
+### Syntax for routine creation differs somewhat for procedures and functions:
 
-To invoke a stored procedure, use the CALL statement. To invoke a stored function, refer to it in an expression. The function returns a value during expression evaluation.
+* Procedure parameters can be defined as input-only, output-only, or both. This means that a procedure can pass values back to the caller by using output parameters. These values can be accessed in statements that follow the CALL statement. Functions have only input parameters. As a result, although both procedures and functions can have parameters, procedure parameter declaration differs from that for functions.
 
-A procedure is invoked using a CALL statement, and can only pass back values using output variables. A function can be called from inside a statement just like any other function (that is, by invoking the function's name), and can return a scalar value.
+* Functions return value, so there must be a RETURNS clause in a function definition to indicate the data type of the return value. Also, there must be at least one RETURN statement within the function body to return a value to the caller. RETURNS and RETURN do not appear in procedure definitions.
 
-Specifying a parameter as IN, OUT, or INOUT is valid only for a PROCEDURE. For a FUNCTION, parameters are always regarded as IN parameters.
+    * To invoke a stored procedure, use the CALL statement. To invoke a stored function, refer to it in an expression. The function returns a value during expression evaluation.
 
-If no keyword is given before a parameter name, it is an IN parameter by default. Parameters for stored functions are not preceded by IN, OUT, or INOUT. All function parameters are treated as IN parameters.
+    * A procedure is invoked using a CALL statement, and can only pass back values using output variables. A function can be called from inside a statement just like any other function (that is, by invoking the function's name), and can return a scalar value.
+
+    * Specifying a parameter as IN, OUT, or INOUT is valid only for a PROCEDURE. For a FUNCTION, parameters are always regarded as IN parameters.
+
+* If no keyword is given before a parameter name, it is an IN parameter by default. Parameters for stored functions are not preceded by IN, OUT, or INOUT. All function parameters are treated as IN parameters.
 
 To define a stored procedure or function, use CREATE PROCEDURE or CREATE FUNCTION respectively:
 
+```sql
 CREATE PROCEDURE proc_name ([parameters])
  [characteristics]
  routine_body
+```
 
-
+```
 CREATE FUNCTION func_name ([parameters])
  RETURNS data_type       // diffrent
  [characteristics]
  routine_body
-A MySQL extension for stored procedure (not functions) is that a procedure can generate a result set, or even multiple result sets, which the caller processes the same way as the result of a SELECT statement. However, the contents of such result sets cannot be used directly in expression.
+```
 
-Stored routines (referring to both stored procedures and stored functions) are associated with a particular database, just like tables or views. When you drop a database, any stored routines in the database are also dropped.
+* A MySQL extension for stored procedure (not functions) is that a procedure can generate a result set, or even multiple result sets, which the caller processes the same way as the result of a `SELECT` statement. However, the contents of such result sets cannot be used directly in expression.
 
-Stored procedures and functions do not share the same namespace. It is possible to have a procedure and a function with the same name in a database.
+* Stored routines (referring to both stored procedures and stored functions) are associated with a particular database, just like tables or views. When you drop a database, any stored routines in the database are also dropped.
 
-In Stored procedures dynamic SQL can be used but not in functions or triggers.
+* Stored procedures and functions do not share the same namespace. It is possible to have a procedure and a function with the same name in a database.
+
+* In Stored procedures dynamic SQL can be used but not in functions or triggers.
 
 SQL prepared statements (PREPARE, EXECUTE, DEALLOCATE PREPARE) can be used in stored procedures, but not stored functions or triggers. Thus, stored functions and triggers cannot use Dynamic SQL (where you construct statements as strings and then execute them). (Dynamic SQL in MySQL stored routines)
 Some more interesting differences between FUNCTION and STORED PROCEDURE:
