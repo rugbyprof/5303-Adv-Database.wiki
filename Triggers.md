@@ -96,12 +96,12 @@ If you take a look at phpmyadmin, you will see the trigger after you click the "
 
 Now it’s time to update an employee record to test if the trigger is really invoked.
 
-1
-2
-3
+```sql
 UPDATE employees
 SET lastName = 'Phan'
 WHERE employeeNumber = 1056
+```
+
 To check if the trigger was invoked by the UPDATE statement, we can query the employees_audit table by using the following query:
 
 ```sql
