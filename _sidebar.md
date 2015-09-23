@@ -1,4 +1,5 @@
 **RDBMS Concepts**
+
 *[[Sample Databse]]
 
 * [[Table]]
