@@ -47,16 +47,16 @@ CREATE FUNCTION func_name ([parameters])
  routine_body
 ```
 
-* A MySQL extension for stored procedure (not functions) is that a procedure can generate a result set, or even multiple result sets, which the caller processes the same way as the result of a `SELECT` statement. However, the contents of such result sets cannot be used directly in expression.
+* A MySQL extension for stored procedure (not functions) is that a procedure can generate a result set, or even multiple result sets, which the caller processes the same way as the result of a `SELECT` statement. However, the contents of such result sets cannot be used directly in an expression.
 
-* Stored routines (referring to both stored procedures and stored functions) are associated with a particular database, just like tables or views. When you drop a database, any stored routines in the database are also dropped.
+*** Stored routines** (referring to both stored procedures and stored functions) are **associated with a particular database**, just like tables or views. When you drop a database, any stored routines in the database are also dropped.
 
-* Stored procedures and functions do not share the same namespace. It is possible to have a procedure and a function with the same name in a database.
+* **Stored procedures and functions do not share the same namespace.** It is possible to have a procedure and a function with the same name in a database.
 
 * In Stored procedures dynamic SQL can be used but not in functions or triggers.
+>SQL prepared statements (`PREPARE`, `EXECUTE`, `DEALLOCATE PREPARE`) can be used in stored procedures, but not stored functions or triggers. Thus, stored functions and triggers cannot use Dynamic SQL (where you construct statements as strings and then execute them). (Dynamic SQL in MySQL stored routines)
 
-SQL prepared statements (PREPARE, EXECUTE, DEALLOCATE PREPARE) can be used in stored procedures, but not stored functions or triggers. Thus, stored functions and triggers cannot use Dynamic SQL (where you construct statements as strings and then execute them). (Dynamic SQL in MySQL stored routines)
-Some more interesting differences between FUNCTION and STORED PROCEDURE:
+#### Some more interesting differences between FUNCTION and STORED PROCEDURE:
 
 (This point is copied from a blogpost.) Stored procedure is precompiled execution plan where as functions are not. Function Parsed and compiled at runtime. Stored procedures, Stored as a pseudo-code in database i.e. compiled form.
 
