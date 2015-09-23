@@ -77,4 +77,4 @@ GROUP BY orderNumber
 MySQL INNER JOIN with GROUP BY
 ```
 
-![](https://cl.ly/dIH5)
+![](https://s3.amazonaws.com/f.cl.ly/items/2l2s1k2P0W452Y0p1j2q/MySQL-INNER-JOIN-with-GROUP-BY.png)
