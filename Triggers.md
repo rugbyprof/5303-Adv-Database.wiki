@@ -1,5 +1,7 @@
 ## Triggers
 
+## Single Trigger
+
 http://www.mysqltutorial.org/create-the-first-trigger-in-mysql.aspx
 
 A SQL trigger is a set of  SQL statements stored in the database catalog. A SQL trigger is executed or fired whenever an event associated with a table occurs e.g.,  insert, update or delete.
@@ -114,3 +116,171 @@ The following is the output of the query:
 
 As you see, our trigger was really invoked so that we have a new record in the employees_audit table.
 
+## Multiple Triggers 
+
+>This tutorial is relevant to the MySQL version 5.7.2+. If you have an older version of MySQL, the statements in the tutorial will not work.
+
+Before MySQL version 5.7.2, you can only create one trigger for an event in a table e.g., you can only create one trigger for the `BEFORE UPDATE` or `AFTER UPDATE` event. MySQL 5.7.2+ lifts this limitation and allows you to create multiple triggers for the same event and action time in a table. The triggers will activate sequentially when the event occurs.
+
+The syntax for creating the first trigger remains the same (see above). In case you have multiple triggers for the same event in a table, MySQL will invoke the triggers in the order that they were created. To change the order of triggers, you need to specify `FOLLOWS` or `PRECEDES` after the `FOR EACH ROW` clause.
+
+* The FOLLOWS  option allows the new trigger to activate after the existing trigger.
+* The PRECEDES option allows the new trigger to activate before the existing trigger.
+
+The following is the syntax of creating a new additional trigger with explicit order:
+
+```sql
+DELIMITER $$
+CREATE TRIGGER  trigger_name
+[BEFORE|AFTER] [INSERT|UPDATE|DELETE] ON table_name
+FOR EACH ROW [FOLLOWS|PRECEDES] existing_trigger_name
+BEGIN
+…
+END$$
+DELIMITER ;
+```
+
+### MySQL Multiple Triggers Example
+Let’s look at an example of creating multiple triggers on the same event and action time in a table to get a better understanding.
+
+We will use the `products` table in the sample database for the demonstration. Suppose, whenever we change the price of a product (column `MSRP`), we want to log the old price in a separate table named price_logs.
+
+First, we create a new price_logs table using the CREATE TABLE statement as follows:
+
+```sql
+CREATE TABLE price_logs (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  product_code VARCHAR(15) NOT NULL,
+  price DOUBLE NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT 
+             CURRENT_TIMESTAMP 
+             ON UPDATE CURRENT_TIMESTAMP,
+  
+  PRIMARY KEY (id),
+  
+  KEY product_code (product_code),
+  
+  CONSTRAINT price_logs_ibfk_1 FOREIGN KEY (product_code) 
+  REFERENCES products (productCode) 
+  ON DELETE CASCADE 
+  ON UPDATE CASCADE
+);
+```
+
+Second, we create a new trigger that activates when the BEFORE UPDATE event of the products table occurs. The trigger’s name is before_products_update:
+
+```sql
+DELIMITER $$
+ 
+CREATE TRIGGER before_products_update 
+   BEFORE UPDATE ON products 
+   FOR EACH ROW 
+BEGIN
+     INSERT INTO price_logs(product_code,price)
+     VALUES(old.productCode,old.msrp);
+END$$
+ 
+DELIMITER ;
+```
+
+Third, we change the price of a product and query the price_logs table.
+
+```sql
+UPDATE products
+SET msrp = 95.1
+WHERE productCode = 'S10_1678';
+```
+
+```
+SELECT * FROM price_logs;
+```
+
+mysql multiple triggers example
+
+It works as expected.
+
+Suppose we want to see not only the old price and when it was changed but also who changed it. We can add additional columns to the price_logs table. However, for the purpose of multiple triggers demonstration, we will create a new table to store the data of users who made the changes. The name of the new table is user_change_logs with the following structure:
+
+```sql
+CREATE TABLE user_change_logs (
+  id int(11) NOT NULL AUTO_INCREMENT,
+  product_code varchar(15) DEFAULT NULL,
+  updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP 
+  ON UPDATE CURRENT_TIMESTAMP,
+ 
+  updated_by varchar(30) NOT NULL,
+ 
+  PRIMARY KEY (id),
+ 
+  KEY product_code (product_code),
+ 
+  CONSTRAINT user_change_logs_ibfk_1 FOREIGN KEY (product_code) 
+  REFERENCES products (productCode) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+);
+```
+
+Now, we create a second trigger that activates on BEFORE UPDATE event of the products table. This trigger will update the user_change_logs table with the data of user who made the changes. It is activated after the before_products_update trigger.
+
+```
+DELIMITER $$
+CREATE TRIGGER before_products_update_2 
+   BEFORE UPDATE ON products 
+   FOR EACH ROW FOLLOWS before_products_update
+BEGIN
+   INSERT INTO user_change_logs(product_code,updated_by)
+   VALUES(old.productCode,user());
+END$$
+ 
+DELIMITER ;
+```
+
+Let’s do a quick test.
+
+First, we update the prices of the product using the UPDATE statement as follows:
+
+```
+UPDATE products
+SET msrp = 95.3
+WHERE productCode = 'S10_1678';
+```
+
+Second, we query the data from both price_logs and user_change_logs tables:
+
+```sql
+SELECT * FROM price_logs;
+```
+
+mysql multiple triggers example 2
+
+```
+SELECT * FROM user_change_logs;
+```
+
+mysql multiple triggers: second trigger activates
+
+As you can see, both triggers were activated in the order as expected.
+
+### Information On Triggers Order
+
+If you use the `SHOW TRIGGERS` statement, you will not see the order that triggers activate for the same event and action timing in a table.
+
+```sql
+SHOW TRIGGERS FROM classicmodels;
+```
+
+To find this information, you need to query the action_order column in the triggers table of the information_schema database as follows:
+
+```sql
+SELECT 
+    trigger_name, action_order
+FROM
+    information_schema.triggers
+WHERE
+    trigger_schema = 'classicmodels'
+ORDER BY event_object_table , 
+         action_timing , 
+         event_manipulation
+```
+
+triggers order
