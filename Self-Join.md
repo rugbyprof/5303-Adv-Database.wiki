@@ -28,9 +28,9 @@ mysql self join example
 
 ![](https://s3.amazonaws.com/f.cl.ly/items/2m0p2h1L0q3I3g3X1E3M/mysql-self-join-example.png)
 
-In the above example, we only see _employees_ who have a manager. However, we don’t see the top manager because his name is filtered out due to the `INNER JOIN` clause. The top manager is the employee who does not have manager or his manager no. is NULL.
+In the above example, we only see _employees_ who have a manager. However, we don’t see the top manager because his name is filtered out due to the `INNER JOIN` clause. The top manager is the employee who does not have a manager or his manager no. is `NULL`.
 
-Let’s change the INNER JOIN clause to the LEFT JOIN clause in the query above to include the top manager. We also need to use the IFNULL function to display the top manager if the manger’s name is NULL.
+Let’s change the `INNER JOIN` clause to the `LEFT JOIN` clause in the query above to include the top manager. We also need to use the IFNULL function to display the top manager if the manger’s name is NULL.
 
 ```sql
 SELECT IFNULL(CONCAT(m.lastname,', ',m.firstname),'Top Manager') AS 'Manager',
@@ -60,6 +60,7 @@ mysql self join customers same city
 
 We joined the customers table to itself with the following join conditions:
 
-c1.city = c2.city to make sure that both customers have the same city
-c.customerName <> c2.customerName to ensure that we don’t get the same customer.
-In this tutorial, we have introduced you to MySQL self join that allows you to join a table to itself by using INNER JOIN or LEFT JOIN clauses.
+* `c1.city = c2.city` to make sure that both customers have the same city
+* `c.customerName <> c2.customerName` to ensure that we don’t get the same customer.
+
+In this tutorial, we have introduced you to MySQL self join that allows you to join a table to itself by using `INNER JOIN` or `LEFT JOIN` clauses.
