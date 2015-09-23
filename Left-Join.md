@@ -16,7 +16,7 @@ In other words, the LEFT JOIN clause allows you to select rows from the both lef
 
 The following Venn diagram helps you visualize how the MySQL LEFT JOIN clause works. The intersection between two circles are rows that match in both tables, and the remaining part of the left circle are rows in the T1 table that do not have matches in the T2 table. All rows in the left table are included in the result set.
 
-![](https://s3.amazonaws.com/f.cl.ly/items/2n2z310r3o353E162q1L/mysql-inner-join-Venn-Diagram.png)
+![](https://s3.amazonaws.com/f.cl.ly/items/1a0H251G2N19121T2o16/mysql-left-join-Venn-diagram.png)
 
 Notice that the returned rows must also match the condition in the WHERE and HAVING clauses if those clauses are available in the query.
 
