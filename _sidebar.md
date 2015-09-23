@@ -9,7 +9,8 @@
 * [[Primary Key]]
 * [[Triggers]]
 * [[Stored Procedures]]
-* [[Join] [Inner Join]]
+* [[Joins]]
+    * [[ Inner Join]]
 
 **Normalization**
 * [[Functional Dependancy (FD)]]
