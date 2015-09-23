@@ -11,6 +11,7 @@
 * [[Stored Procedures]]
 * [[Joins]]
     * [[Inner Join]]
+    * [[Self Join]]
     * [[Left Join]]    
     * [[Right Join]]
 
