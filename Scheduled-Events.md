@@ -1,1 +1,1 @@
-## Triggers
+## Scheduled Events
