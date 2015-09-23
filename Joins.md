@@ -1,5 +1,5 @@
-Source (big diagram) [Data Visualization](https://plus.google.com/111053008130113715119/posts/5TdpUKQXxpu)
-Source: (content) [blog.codinghoror.com](http://blog.codinghorror.com/a-visual-explanation-of-sql-joins/)
+* Source (big diagram) [Data Visualization](https://plus.google.com/111053008130113715119/posts/5TdpUKQXxpu)
+* Source: (content) [blog.codinghoror.com](http://blog.codinghorror.com/a-visual-explanation-of-sql-joins/)
 
 ![](https://s3.amazonaws.com/f.cl.ly/items/412U0W1S3c0H2V3z2Y3C/BHVicYICMAAdHGv.jpg)
 
