@@ -13,4 +13,4 @@ The MySQL sample database schema consists of the following tables:
 * **Employees**: stores all employee information as well as the organization structure such as who reports to whom.
 * **Offices**: stores sales office data.
 
-![Sample DB](http://f.cl.ly/items/3c1g1H430Z0r341k1x1R/mysql-sample-database.png)
+![Sample db](http://f.cl.ly/items/3c1g1H430Z0r341k1x1R/mysql-sample-database.png)
