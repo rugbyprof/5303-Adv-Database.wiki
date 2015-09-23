@@ -110,7 +110,7 @@ FROM employees_audit
 ```
 The following is the output of the query:
 
-MySQL Trigger Audit Table
+![](https://s3.amazonaws.com/f.cl.ly/items/2E1O2S410y0r2g003t1n/MySQL-Trigger-Audit-Table.png)
 
 As you see, our trigger was really invoked so that we have a new record in the employees_audit table.
 
