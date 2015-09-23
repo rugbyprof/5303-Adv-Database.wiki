@@ -1,4 +1,6 @@
 **RDBMS Concepts**
+*[[Sample Databse]]
+
 * [[Table]]
 * [[Field]]
 * [[Record, Row, or Tuple]]
