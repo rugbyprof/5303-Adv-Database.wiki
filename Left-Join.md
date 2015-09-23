@@ -22,7 +22,7 @@ Notice that the returned rows must also match the condition in the WHERE and HAV
 
 ### MySQL LEFT JOIN Examples
 
-### MySQL LEFT JOIN clause – joining  2 tables example
+#### MySQL LEFT JOIN clause – joining  2 tables example
 
 Let’s take a look at the customers and orders tables.
 
