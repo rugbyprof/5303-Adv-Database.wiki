@@ -10,6 +10,7 @@
 * [[Stored Programs ]]
     * [[Triggers]]
     * [[Stored Procedures]]
+    * [[Functions]]
     * [[Scheduled Events ]]
 * [[Joins]]
     * [[Inner Join]]
