@@ -42,8 +42,13 @@ CREATE TRIGGER trigger_name trigger_time trigger_event
 Let’s examine the syntax above in more detail.
 
 You put the trigger name after the `CREATE TRIGGER` statement. The trigger name should follow the naming convention `[trigger time]_[table name]_[trigger event]`, for example `before_employees_update`.
+
 Trigger activation time can be `BEFORE` or `AFTER`. You must specify the activation time when you define a trigger. You use `BEFORE` keyword if you want to process action prior to the change is made on the table and `AFTER` if you need to process action after the change is made.
+
 Trigger event can be `INSERT`, `UPDATE` or `DELETE`. This event causes trigger to be invoked. A trigger only can be invoked by one event. To define a trigger that is invoked by multiple events, you have to define multiple triggers, one for each event.
+
 A trigger must be associated with a specific table. Without a table trigger would not exist therefore you have to specify the table name after the `ON` keyword.
+
 The SQL statements are placed between `BEGIN` and `END` block.
+
 The `OLD` and `NEW` keywords are very handy. The `OLD` keyword refers to the existing record before you change the data and the `NEW` keyword refers to the new row after you change the data.
