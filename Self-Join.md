@@ -9,7 +9,7 @@ You use self join when you want to combine records with other records in the sam
 
 ### MySQL Self Join Examples
 
-Let’s take a look at the _employees_ table in the (sample database)[https://github.com/rugbyprof/5303-Adv-Database/wiki/Sample-Database/].
+Let’s take a look at the _employees_ table in the [sample database](https://github.com/rugbyprof/5303-Adv-Database/wiki/Sample-Database)
 
 In the _employees_ table, we store not only employees data but also organization structure data. The _reportsto_ column is used to determine the manager ID of an employee.
 
