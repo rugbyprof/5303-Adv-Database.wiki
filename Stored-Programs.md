@@ -49,7 +49,7 @@ CREATE FUNCTION func_name ([parameters])
 
 * A MySQL extension for stored procedure (not functions) is that a procedure can generate a result set, or even multiple result sets, which the caller processes the same way as the result of a `SELECT` statement. However, the contents of such result sets cannot be used directly in an expression.
 
-* ** Stored routines** (referring to both stored procedures and stored functions) are **associated with a particular database**, just like tables or views. When you drop a database, any stored routines in the database are also dropped.
+* __Stored routines__ (referring to both stored procedures and stored functions) are **associated with a particular database**, just like tables or views. When you drop a database, any stored routines in the database are also dropped.
 
 * __Stored procedures and functions do not share the same namespace.__ It is possible to have a procedure and a function with the same name in a database.
 
