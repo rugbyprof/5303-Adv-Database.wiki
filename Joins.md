@@ -1,6 +1,9 @@
+Source (big diagram) [Data Visualization](https://plus.google.com/111053008130113715119/posts/5TdpUKQXxpu)
+Source: (content) [blog.codinghoror.com](http://blog.codinghorror.com/a-visual-explanation-of-sql-joins/)
+
 ![](https://s3.amazonaws.com/f.cl.ly/items/412U0W1S3c0H2V3z2Y3C/BHVicYICMAAdHGv.jpg)
 
-Source: http://blog.codinghorror.com/a-visual-explanation-of-sql-joins/
+
 
 I love the concept, though, so let's see if we can make it work. Assume we have the following two tables. Table A is on the left, and Table B is on the right. We'll populate them with four records each.
 
