@@ -59,6 +59,7 @@ null  null       3     Darth Vader
 
 ### Left Outer Join 
 (aka Left Join)
+
 ![](https://s3.amazonaws.com/f.cl.ly/items/3H0W2y062t3k0K303700/6a0120a85dcdae970b01287770273e970c-pi.png)
 
 A **Left outer join** produces a complete set of records from Table A, with the matching records (where available) in Table B. If there is no match, the right side will contain null.
