@@ -47,13 +47,13 @@ Let’s take a look at two tables: _products_ and _productlines_ tables in the [
 
 ![](http://f.cl.ly/items/1h02383X342Z2D340E06/mysql-inner-join-product-with-product-lines.png)
 
-mysql inner join product with product lines
 
 Now, if you want to get
 
-The product code and product name from the products table.
-The text description of product lines from the  productlines table.
-You need to select data from both tables and match rows by comparing the productline column from the products table with the productline column from the productlines table  as the following query:
+* The product code and product name from the _products_ table.
+* The text description of product lines from the  _productlines_ table.
+
+You need to select data from both tables and match rows by comparing the _productline_ column from the _products_ table with the _productline_ column from the _productlines_ table  as the following query:
 
 ```sql
 SELECT productCode,
@@ -63,16 +63,11 @@ FROM products T1
 INNER JOIN productlines T2 ON T1.productline = T2.productline;
 MySQL INNER JOIN - Products Data Example
 ```
-MySQL INNER JOIN with GROUP BY clause
+~[](http://f.cl.ly/items/2A3j3Z1P0J2f1B0R3p3w/mysql-inner-join-products-data.png)
 
-We can get the order number, order status and total sales from the orders and orderdetails tables using the INNER JOIN clause with the GROUP BY clause as follows:
+We can get the order number, order status and total sales from the _orders_ and _orderdetails_ tables using the `INNER JOIN` clause with the `GROUP BY` clause as follows:
 
-1
-2
-3
-4
-5
-6
+```sql
 SELECT T1.orderNumber,
        status,
        SUM(quantityOrdered * priceEach) total
@@ -80,3 +75,6 @@ FROM orders AS T1
 INNER JOIN orderdetails AS T2 ON T1.orderNumber = T2.orderNumber
 GROUP BY orderNumber
 MySQL INNER JOIN with GROUP BY
+```
+
+![](https://cl.ly/dIH5)
