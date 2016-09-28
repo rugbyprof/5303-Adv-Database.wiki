@@ -17,6 +17,7 @@
     * [[Self Join]]
     * [[Left Join]]    
     * [[Right Join]]
+
 **Normalization**
 * [[Functional Dependancy (FD)]]
 * [[Armstrongs Axioms]]
