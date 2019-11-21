@@ -30,7 +30,5 @@
 * [[B-Tree]]
 * [[InnoDB v MyISAM ]]
 
-*[[NOTHING]]
-
 
 
